@@ -11,6 +11,19 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
+      - name: Extract and syntax-check inline script
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import re
+          html = Path('index.html').read_text(encoding='utf-8')
+          m = re.search(r'<script>([\\s\\S]*)</script>', html)
+          if not m:
+              raise SystemExit('No inline script found')
+          Path('app-inline.js').write_text(m.group(1), encoding='utf-8')
+          PY
+          nl -ba app-inline.js | sed -n '35,50p'
+          node --check app-inline.js
       - run: npm install jsdom@24
       - name: Simulate mobile workout generation
         run: |
