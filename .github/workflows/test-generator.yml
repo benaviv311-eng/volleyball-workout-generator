@@ -1,0 +1,40 @@
+name: Test workout generator
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: npm install jsdom@24
+      - name: Simulate mobile workout generation
+        run: |
+          node <<'NODE'
+          const fs = require('fs');
+          const { JSDOM } = require('jsdom');
+          const html = fs.readFileSync('index.html','utf8');
+          const dom = new JSDOM(html, {
+            runScripts: 'dangerously',
+            url: 'https://example.com/',
+            pretendToBeVisual: true
+          });
+          const { document } = dom.window;
+          const input = document.querySelector('#topic');
+          const button = document.querySelector('#build');
+          if (!input || !button) throw new Error('Missing input or build button');
+          input.value = 'תחתית';
+          button.click();
+          const exercises = [...document.querySelectorAll('.exercise')];
+          if (exercises.length !== 7) {
+            throw new Error('Expected 7 workout blocks, got ' + exercises.length + '. Output: ' + document.querySelector('#out').textContent);
+          }
+          if (!document.querySelector('#out').textContent.includes('אימון: תחתית')) {
+            throw new Error('Workout title missing');
+          }
+          console.log('PASS: generated', exercises.length, 'blocks');
+          NODE
