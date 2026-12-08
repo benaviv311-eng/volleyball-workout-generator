@@ -41,12 +41,25 @@ jobs:
           if (!input || !button) throw new Error('Missing input or build button');
           input.value = 'תחתית';
           button.click();
-          const exercises = [...document.querySelectorAll('.exercise')];
+          let exercises = [...document.querySelectorAll('.exercise')];
           if (exercises.length !== 7) {
             throw new Error('Expected 7 workout blocks, got ' + exercises.length + '. Output: ' + document.querySelector('#out').textContent);
           }
           if (!document.querySelector('#out').textContent.includes('אימון: תחתית')) {
             throw new Error('Workout title missing');
           }
-          console.log('PASS: generated', exercises.length, 'blocks');
+          const expand = document.querySelector('.expand-btn');
+          if (!expand) throw new Error('Expand button missing');
+          expand.click();
+          const add = document.querySelector('.add-more');
+          if (!add) throw new Error('Add-more button missing after expand');
+          add.click();
+          if (!document.querySelector('.extra-row')) throw new Error('Extra exercise was not added');
+          const explain = document.querySelector('.explain-btn');
+          if (!explain) throw new Error('Explain button missing');
+          explain.click();
+          const explainModal = document.querySelector('#explainModal');
+          if (!explainModal || !explainModal.classList.contains('on')) throw new Error('Explain modal did not open');
+          if (!document.querySelector('#explainBody').textContent.trim()) throw new Error('Explanation body is empty');
+          console.log('PASS: generated, expanded, added extra, and opened explanation');
           NODE
