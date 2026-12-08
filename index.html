@@ -88,7 +88,7 @@ function build(){
  const t=i=>ts[i%ts.length],mp=MINI.filter(m=>ts.some(x=>m[1].includes(x))).map(m=>m[0]);
  cur={topics:ts,date:new Date().toISOString(),items:[
  ["משחק חימום","חימום",pick(W,"w")],["תרגיל מבודד",t(0),pick(DB[t(0)].i,"i"+t(0))],["תרגיל מקובע",t(1),pick(DB[t(1)].f,"f"+t(1))],
- ["משחקון","משחקון",pick(mp,"m")],["תרגיל מורכב",t(2),pick(DB[t(2)].c,"c"+t(2))],["מצב משחק",t(3),pick(DB[t(3)].g,"g"+t(3))],["משחק סיום","משחק",pick(END,"e")]};render();
+ ["משחקון","משחקון",pick(mp,"m")],["תרגיל מורכב",t(2),pick(DB[t(2)].c,"c"+t(2))],["מצב משחק",t(3),pick(DB[t(3)].g,"g"+t(3))],["משחק סיום","משחק",pick(END,"e")]]};render();
 }
 function swap(i){const x=cur.items[i],type=x[0],tp=x[1];
  if(type==="משחק חימום")x[2]=pick(W,"w");else if(type==="משחקון")x[2]=pick(MINI.filter(m=>cur.topics.some(t=>m[1].includes(t))).map(m=>m[0]),"m");
